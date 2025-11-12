@@ -67,7 +67,7 @@ def undo():
         img_history.pop()
         processed_image_pil = img_history[-1].copy()
         update_images()
-        messagebox.showinfo("Undo", "Undo successful.")
+        # messagebox.showinfo("Undo", "Undo successful.")
     elif len(img_history) == 1 and original_image_pil:
         # Restore to the very first loaded image
         processed_image_pil = original_image_pil.copy()

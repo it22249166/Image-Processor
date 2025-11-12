@@ -114,7 +114,7 @@ def undo():
         processed_image_pil = img_history[-1].copy()
         update_images()
         reset_sliders() # Reset sliders since we are reverting to a committed state
-        messagebox.showinfo("Undo", "Undo successful. Sliders reset to neutral.")
+        # messagebox.showinfo("Undo", "Undo successful. Sliders reset to neutral.")
     elif len(img_history) == 1 and original_image_pil:
         # If only one state remains, reset to the initial original state
         processed_image_pil = original_image_pil.copy()
@@ -392,17 +392,17 @@ load_file_btn.pack(pady=5, padx=10, fill='x')
 # STATUS LABEL 
 
 
-undo_btn = ttk.Button(left_frame, text="Undo Last Committed Operation", command=undo)
+undo_btn = ttk.Button(left_frame, text="Undo Last Operation", command=undo)
 undo_btn.pack(pady=5, padx=10, fill='x')
 
-save_btn = ttk.Button(left_frame, text="Save Processed Image (Output Base64)", command=save_image)
+save_btn = ttk.Button(left_frame, text="Save Processed Image", command=save_image)
 save_btn.pack(pady=10, padx=10, fill='x')
 
 ttk.Separator(left_frame, orient='horizontal').pack(fill='x', pady=10, padx=10)
 
 
 # --- 2. Live RGB Color Balance ---
-tk.Label(left_frame, text="2. Live RGB Color Balance", font=('Helvetica', 14, 'bold'), bg='#E0F7FA', fg='#333').pack(pady=5)
+tk.Label(left_frame, text="Live RGB Color Balance", font=('Helvetica', 14, 'bold'), bg='#E0F7FA', fg='#333').pack(pady=5)
 tk.Label(left_frame, text="Adjust channel intensity (0.5 to 2.0)", font=('Helvetica', 10), bg='#E0F7FA').pack()
 
 # Red Channel
@@ -447,7 +447,7 @@ blue_label.pack()
 
 # --- 3. Live Brightness Adjustment ---
 ttk.Separator(left_frame, orient='horizontal').pack(fill='x', pady=10, padx=10)
-tk.Label(left_frame, text="3. Live Brightness", font=('Helvetica', 14, 'bold'), bg='#E0F7FA', fg='#333').pack(pady=5)
+tk.Label(left_frame, text="Live Brightness", font=('Helvetica', 14, 'bold'), bg='#E0F7FA', fg='#333').pack(pady=5)
 
 # Brightness Control
 brightness_slider = ttk.Scale(

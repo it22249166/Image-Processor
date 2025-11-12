@@ -66,7 +66,7 @@ def undo():
         img_history.pop()
         processed_image = img_history[-1].copy()
         update_images()
-        messagebox.showinfo("Undo", "Undo successful.")
+        # messagebox.showinfo("Undo", "Undo successful.")
     else:
         messagebox.showwarning("Warning", "Cannot undo further. This is the original image state or initial state.")
 
